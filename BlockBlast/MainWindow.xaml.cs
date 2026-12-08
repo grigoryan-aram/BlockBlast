@@ -48,8 +48,9 @@ public partial class MainWindow : Window
     private Canvas? _ghost;
     private Cell? _dropTarget;
 
-    // Kept as a field so the player isn't garbage collected while the sound is playing.
+    // Kept as fields so the players aren't garbage collected while a sound is playing.
     private readonly MediaPlayer _introSound = new();
+    private readonly MediaPlayer _clickSound = new();
     private bool _splashClosing;
 
     public MainWindow()
@@ -59,17 +60,33 @@ public partial class MainWindow : Window
         _bestScore = _bestScoreAtStart = BestScoreStore.Load();
         BuildBoard();
         Refresh();
+
+        // Open the click up front so the first pick-up doesn't wait for the file to load.
+        OpenSound(_clickSound, "click.mp3");
         Loaded += (_, _) => PlayIntro();
+    }
+
+    private static bool OpenSound(MediaPlayer player, string fileName)
+    {
+        var path = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Sounds", fileName);
+        if (!System.IO.File.Exists(path))
+            return false;
+
+        player.Open(new Uri(path));
+        return true;
+    }
+
+    private static void PlayFromStart(MediaPlayer player)
+    {
+        // Rewind first so quick repeated clicks each play the whole sound.
+        player.Stop();
+        player.Play();
     }
 
     private void PlayIntro()
     {
-        var soundPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Sounds", "fire-whoosh.mp3");
-        if (System.IO.File.Exists(soundPath))
-        {
-            _introSound.Open(new Uri(soundPath));
+        if (OpenSound(_introSound, "fire-whoosh.mp3"))
             _introSound.Play();
-        }
 
         // A row of blocks pops in one after another, one per piece color.
         for (int i = 0; i < FillBrushes.Length; i++)
@@ -225,6 +242,8 @@ public partial class MainWindow : Window
         int slot = int.Parse((string)((FrameworkElement)sender).Tag);
         if (_engine.IsGameOver || _dragSlot is not null || _engine.GetTrayPiece(slot) is not { } piece)
             return;
+
+        PlayFromStart(_clickSound);
 
         _dragSlot = slot;
         _ghost = new Canvas();
