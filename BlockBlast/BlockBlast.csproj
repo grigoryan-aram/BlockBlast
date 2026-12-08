@@ -8,4 +8,9 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- WPF's MediaPlayer needs a real file path, so sounds are copied next to the exe. -->
+    <Content Include="Assets\Sounds\*.mp3" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
