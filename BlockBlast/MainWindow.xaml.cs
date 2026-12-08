@@ -1,10 +1,10 @@
-﻿using System.Windows;
+﻿using BlockBlast.Game;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
-using BlockBlast.Game;
 
 namespace BlockBlast;
 
@@ -51,6 +51,10 @@ public partial class MainWindow : Window
     // Kept as fields so the players aren't garbage collected while a sound is playing.
     private readonly MediaPlayer _introSound = new();
     private readonly MediaPlayer _clickSound = new();
+    private readonly MediaPlayer _tuffaura67 = new();
+    private readonly MediaPlayer _tuffAkashi = new();
+    private readonly MediaPlayer _Hussphonk = new();
+    private readonly MediaPlayer _NetanyahuTuff = new();
     private bool _splashClosing;
 
     public MainWindow()
@@ -85,8 +89,8 @@ public partial class MainWindow : Window
 
     private void PlayIntro()
     {
-        if (OpenSound(_introSound, "fire-whoosh.mp3"))
-            _introSound.Play();
+        if (OpenSound(_Hussphonk, "huss-huss-huss-phonk.mp3"))
+            _Hussphonk.Play();
 
         // A row of blocks pops in one after another, one per piece color.
         for (int i = 0; i < FillBrushes.Length; i++)
@@ -226,6 +230,19 @@ public partial class MainWindow : Window
 
     private void UpdateScore()
     {
+
+
+
+        if (_engine.Score > 67)
+        {
+            if (OpenSound(_NetanyahuTuff, "hava-nagila-bass-boost-ebreo-only.mp3"))
+                _NetanyahuTuff.Play();
+            _tuffAkashi.Play();
+            _Hussphonk.Play();
+            _tuffaura67.Play();
+            _NetanyahuTuff.Play();
+        }
+
         if (_engine.Score > _bestScore)
         {
             _bestScore = _engine.Score;
@@ -368,9 +385,13 @@ public partial class MainWindow : Window
         label.BeginAnimation(OpacityProperty, fade);
         label.RenderTransform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, -50, duration));
     }
-
+    //YOKOSO OTOKO NO SEKAI AURA TUFF OUTRO IF LOSE TUFF 67 BOMBOCLAT
     private void ShowGameOver()
     {
+        if (OpenSound(_tuffAkashi, "seijuro-akashi-made-with-Voicemod.mp3"))
+            _tuffAkashi.Play();
+
+
         FinalScoreText.Text = _engine.Score.ToString("N0");
         NewBestText.Visibility = _engine.Score > _bestScoreAtStart ? Visibility.Visible : Visibility.Collapsed;
         GameOverOverlay.Visibility = Visibility.Visible;

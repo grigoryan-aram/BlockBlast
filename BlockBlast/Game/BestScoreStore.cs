@@ -35,7 +35,7 @@ public static class BestScoreStore
         }
         catch (IOException)
         {
-            // Losing the best score is not worth crashing the game over.
+
         }
         catch (UnauthorizedAccessException)
         {
